@@ -10,9 +10,11 @@
 | BS-8 | TD-CAT-04 | нет автотеста |
 | BS-9 | TD-CAT-05 | test_price_filter_bounds_inclusive |
 | BS-9, BS-10 | TD-CAT-06 | нет автотеста |
-| BS-10 | TD-CAT-07 | нет автотеста |
+| BS-10 | TD-CAT-07 | test_in_stock_filter_keeps_only_positive_stock |
 | BS-11 | TD-CAT-08 | нет автотеста |
 | BS-11 | TD-CAT-09 | нет автотеста |
 | BS-11 | TD-CAT-10 | нет автотеста |
+| BS-10 | TD-CAT-11 | test_in_stock_filter_returns_empty_for_zero_stock |
+| BS-10 | TD-CAT-12 | test_in_stock_filter_returns_all_positive_stock |
 
-Автоматизированы два кейса, остальные - практика: попроси агента "напиши тест на TD-CAT-07", он возьмет скилл `create-test`.
+Автоматизированы пять кейсов из двенадцати: TD-CAT-02, TD-CAT-05, TD-CAT-07, TD-CAT-11, TD-CAT-12. Остальные - практика: попроси агента "напиши тест на TD-CAT-08", он возьмет скилл `create-test`.

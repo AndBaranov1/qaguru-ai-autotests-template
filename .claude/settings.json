@@ -4,7 +4,10 @@
       {
         "matcher": "Bash",
         "hooks": [
-          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/guard_git.py\""}
+          {
+            "type": "command",
+            "command": "case \"$(uname -s)\" in MINGW*|MSYS*|CYGWIN*) interpreter=py\nexport PYTHONUTF8=1 ;; *) interpreter=python3 ;; esac\nexec \"$interpreter\" \"$CLAUDE_PROJECT_DIR/tools/hooks/guard_git.py\""
+          }
         ]
       }
     ],
@@ -12,7 +15,10 @@
       {
         "matcher": "Edit|Write",
         "hooks": [
-          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/lint_on_write.py\""}
+          {
+            "type": "command",
+            "command": "case \"$(uname -s)\" in MINGW*|MSYS*|CYGWIN*) interpreter=py\nexport PYTHONUTF8=1 ;; *) interpreter=python3 ;; esac\nexec \"$interpreter\" \"$CLAUDE_PROJECT_DIR/tools/hooks/lint_on_write.py\""
+          }
         ]
       }
     ]
