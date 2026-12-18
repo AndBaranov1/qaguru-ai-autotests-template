@@ -33,6 +33,7 @@ RULES = {
     "T012": "assert с or: тест проходит при любом из вариантов и прячет падение",
     "T013": "id-литерал в вызове api: тест зависит от чужих данных, свои - через фикстуру books",
     "T014": "XPath в локаторе: локаторы - по id, роли или тексту (tests/ui/AGENTS.md)",
+    "T015": "Сравнение всего JSON-ответа со словарём запрещено. Проверяй отдельные поля согласно требованию (ADR-0005)",
 }
 # Вызовы клиента, где первый аргумент - id корзины или товара
 ID_CALLS = {"get_book", "delete_book"}
@@ -104,6 +105,26 @@ def has_check(func: ast.FunctionDef) -> bool:
     return False
 
 
+def is_json_call(node: ast.AST) -> bool:
+    """Вызов <объект>.json() без аргументов - все тело ответа."""
+    return isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+        and node.func.attr == "json" and not node.args and not node.keywords
+
+
+def compares_whole_json(test: ast.AST) -> bool:
+    """В проверке есть сравнение .json() целиком с литералом словаря, в любом порядке."""
+    for node in ast.walk(test):
+        if not isinstance(node, ast.Compare):
+            continue
+        operands = [node.left, *node.comparators]
+        for op, left, right in zip(node.ops, operands, operands[1:]):
+            if isinstance(op, (ast.Eq, ast.NotEq)) and (
+                    (is_json_call(left) and isinstance(right, ast.Dict))
+                    or (isinstance(left, ast.Dict) and is_json_call(right))):
+                return True
+    return False
+
+
 def check_test(path: str, func: ast.FunctionDef, rules: set[str]) -> list[Violation]:
     out = []
 
@@ -123,6 +144,8 @@ def check_test(path: str, func: ast.FunctionDef, rules: set[str]) -> list[Violat
         if isinstance(node, ast.Assert) and isinstance(node.test, ast.BoolOp) \
                 and isinstance(node.test.op, ast.Or):
             add(node.lineno, "T012")
+        if isinstance(node, ast.Assert) and compares_whole_json(node.test):
+            add(node.lineno, "T015")
         if isinstance(node, ast.Call):
             name = dotted(node)
             if name.split(".")[0] in {"httpx", "requests"}:
