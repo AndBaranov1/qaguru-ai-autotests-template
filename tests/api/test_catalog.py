@@ -75,3 +75,23 @@ def test_in_stock_filter_returns_all_positive_stock(api, books):
     items = response.json()["items"]
     assert len(items) == 3
     assert {item["id"] for item in items} == created
+
+
+@allure.title("Каталог: фильтр цены 100..200 и in_stock=true - в выдаче только книга в диапазоне с остатком")
+@pytest.mark.req("BS-9", "BS-10")
+def test_price_and_in_stock_filters_combined(api, books):
+    token = books.payload()["title"]
+    match = books.book(title=f"{token} in-range stock1", price=150, stock=1)
+    rejected = {
+        books.book(title=f"{token} in-range stock0", price=150, stock=0)["id"],
+        books.book(title=f"{token} out-of-range stock1", price=300, stock=1)["id"],
+        books.book(title=f"{token} out-of-range stock0", price=300, stock=0)["id"],
+    }
+
+    response = api.list_books(search=token, min_price=100, max_price=200, in_stock="true", limit=100)
+
+    assert_status(response, 200)
+    ids = {item["id"] for item in response.json()["items"]}
+    assert ids == {match["id"]}, (
+        f"Ожидали только книгу {match['id']} (цена 150, остаток 1), без {sorted(rejected)}; "
+        f"получили {sorted(ids)}")
