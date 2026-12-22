@@ -2,7 +2,7 @@
 
 Память длинной задачи. Агент обновляет файл в конце каждого шага, новая сессия начинается с его чтения. Здесь только состояние работы: решения живут в `docs/adr/`, кейсы - в `test-design.md`.
 
-Обновлено: 2026-12-13
+Обновлено: 2026-12-21
 
 ## Сделано
 
@@ -10,7 +10,8 @@
 - Тест-дизайн `test-design.md`: кейсы TD-CAT-01..TD-CAT-10, `make design` зеленый.
 - Автотесты в `tests/api/test_catalog.py`: TD-CAT-02 (`test_limit_outside_range_rejected`, BS-8) и TD-CAT-05 (`test_price_filter_bounds_inclusive`, BS-9).
 - Автотесты BS-10 в `tests/api/test_catalog.py`: TD-CAT-07 (`test_in_stock_filter_keeps_only_positive_stock`), TD-CAT-11 (`test_in_stock_filter_returns_empty_for_zero_stock`), TD-CAT-12 (`test_in_stock_filter_returns_all_positive_stock`). Зеленые на стенде, прогнаны 2 раза подряд, уборка проверена.
-- Трассировка `traceability.md`: 5 кейсов из 12 с автотестом.
+- Автотест TD-CAT-06 (BS-9 + BS-10, таблица решений): `test_price_and_in_stock_filters_combined` в `tests/api/test_catalog.py`. Зеленый, прогнан 2 раза подряд, уборка проверена.
+- Трассировка `traceability.md`: 6 кейсов из 12 с автотестом.
 
 ## Сейчас
 
@@ -26,7 +27,6 @@
 
 ## Дальше
 
-1. TD-CAT-06 (BS-9 + BS-10): фильтр цены вместе с наличием - автотест.
-2. TD-CAT-08..TD-CAT-10 (BS-11, сортировка) - автотесты.
-3. TD-CAT-01, TD-CAT-03, TD-CAT-04 (BS-8, границы `limit` и `skip`) - автотесты.
-4. Ждет человека: ответы на Q1-Q4 из `spec.md`. После ответа - дополнить `specs/requirements.md` и тест-дизайн.
+1. TD-CAT-08..TD-CAT-10 (BS-11, сортировка) - автотесты.
+2. TD-CAT-01, TD-CAT-03, TD-CAT-04 (BS-8, границы `limit` и `skip`) - автотесты.
+3. Ждет человека: ответы на Q1-Q4 из `spec.md`. После ответа - дополнить `specs/requirements.md` и тест-дизайн.
